@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cron = require("node-cron");
 const sharp = require("sharp");
+const opentype = require("opentype.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -14,6 +15,8 @@ const TEMPLATE_PATH = path.join(__dirname, "assets", "template.webp");
 const OUTPUT_PATH = path.join(__dirname, "public", "aeb-profile.png");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const CRON_EXPRESSION = "0 1 * * *"; // 01:00 TCT; TCT is UTC.
+const FONT_PATH = path.join(__dirname, "node_modules", "@fontsource", "roboto", "files", "roboto-latin-700-normal.woff");
+const FONT = opentype.loadSync(FONT_PATH);
 
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
@@ -66,12 +69,11 @@ async function updateImage() {
     height: 24
   };
 
+  const textPath = FONT.getPath(lastAction, 9, 17, 12).toPathData(2);
   const svg = Buffer.from(`
     <svg width="${box.width}" height="${box.height}" xmlns="http://www.w3.org/2000/svg">
       <rect x="0" y="0" width="100%" height="100%" fill="#333333"/>
-      <text x="9" y="17"
-            font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif"
-            font-size="12" font-weight="600" fill="#e6e6e6">${escapeXml(lastAction)}</text>
+      <path d="${textPath}" fill="#e6e6e6"/>
     </svg>
   `);
 
