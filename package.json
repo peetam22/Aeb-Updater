@@ -1,0 +1,20 @@
+{
+  "name": "aeb-updater",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Torn profile image updater for player 3457222",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "update": "node server.js --update-now"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "sharp": "^0.33.5"
+  }
+}
