@@ -9,10 +9,10 @@ Daily image updater for Torn player **aeb [3457222]**.
 - Serves the generated image at `/aeb-profile.png`.
 
 ## Required template image
-Place the supplied screenshot at `assets/template.png`. The image should be the 708 × 531 profile screenshot used to calibrate the Last action overlay. The service will not start successfully until this file exists.
+Place the supplied screenshot at `assets/template.webp`. The WebP image should be the 708 × 531 profile screenshot used to calibrate the Last action overlay. The service will not start successfully until this file exists.
 
 ## Setup
-1. Add `assets/template.png` to the repository.
+1. Add `assets/template.webp` to the repository.
 2. Deploy this repository to Railway.
 3. Set the Railway variable `TORN_API_KEY` to a Torn API key permitted to request the `user` profile selection.
 4. Railway runs `npm start`.
