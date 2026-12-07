@@ -48,7 +48,7 @@ async function getLastAction() {
 
 async function updateImage() {
   if (!fs.existsSync(TEMPLATE_PATH)) {
-    throw new Error("Missing assets/template.png. Add the 708x531 profile screenshot to the assets folder.");
+    throw new Error("Missing assets/template.webp. Add the original profile screenshot to the assets folder.");
   }
 
   const lastAction = await getLastAction();
@@ -56,20 +56,20 @@ async function updateImage() {
   const width = meta.width;
   const height = meta.height;
 
-  // Calibrated for the supplied 708x531 screenshot.
-  // This rectangle covers only the Last action value cell.
+  // Calibrated for the actual 395x375 template.webp.
+  // Cover only the value portion of the Last action row.
   const box = {
-    left: Math.round(width * 0.382),
-    top: Math.round(height * 0.865),
-    width: Math.round(width * 0.39),
-    height: Math.round(height * 0.055)
+    left: 114,
+    top: 343,
+    width: Math.max(1, width - 119),
+    height: 24
   };
 
   const svg = Buffer.from(`
     <svg width="${box.width}" height="${box.height}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="100%" height="100%" fill="#303030"/>
-      <text x="10" y="21" font-family="Arial, Helvetica, sans-serif"
-            font-size="12" fill="#e6e6e6">${escapeXml(lastAction)}</text>
+      <rect x="0" y="0" width="100%" height="100%" fill="#333333"/>
+      <text x="9" y="17" font-family="Arial, Helvetica, sans-serif"
+            font-size="12" font-weight="600" fill="#e6e6e6">${escapeXml(lastAction)}</text>
     </svg>
   `);
 
