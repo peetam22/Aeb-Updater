@@ -15,7 +15,7 @@ const TEMPLATE_PATH = path.join(__dirname, "assets", "template.webp");
 const OUTPUT_PATH = path.join(__dirname, "public", "aeb-profile.png");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const CRON_EXPRESSION = "0 1 * * *"; // 01:00 TCT; TCT is UTC.
-const FONT_PATH = path.join(__dirname, "node_modules", "@fontsource", "roboto", "files", "roboto-latin-700-normal.woff");
+const FONT_PATH = path.join(__dirname, "node_modules", "@fontsource", "roboto", "files", "arimo-latin-700-normal.woff");
 const FONT = opentype.loadSync(FONT_PATH);
 
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
